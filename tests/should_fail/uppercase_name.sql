@@ -1,4 +1,4 @@
--- expect: account_name_key
+-- expect: chk_account_name_lower_case
 -- test: checks that the new account name is unique
 
 BEGIN;

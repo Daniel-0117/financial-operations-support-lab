@@ -1,4 +1,4 @@
--- expect: chk_accounts_limit_by_type
+-- expect: chk_accounts_credit_limit_by_type
 -- test: checks that credit accounts are not created without a credit limit
 
 BEGIN;
