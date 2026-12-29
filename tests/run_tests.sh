@@ -31,4 +31,16 @@ do
 done
 
 echo "--------Testing Passing Files----------"
-
+for t in "$SP"/*.sql
+do
+    name=$(basename "$t" .sql)
+    echo "$name ===> should be accepted"
+    if output=$(psql -Xq -v ON_ERROR_STOP=1 -d "$DB" -f "$t" 2>&1); then
+        echo 'PASS ---> All is well in the kingdom'
+        echo '----------'
+    else
+        echo "$output"
+        echo 'FAIL ---> Despite all our tests we have failed'
+        echo '----------'
+    fi
+done
